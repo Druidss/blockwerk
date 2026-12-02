@@ -28,8 +28,10 @@
 .eq { display: flex; align-items: flex-end; gap: 6px; }
 .eq > * { position: relative; }
 .term { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 6px; transition: background-color .25s, color .25s; }
+.eq .term { width: auto; background: transparent; border-color: transparent; }
 .tl { font: 500 11px var(--mono); letter-spacing: .08em; transition: color .25s; }
 .tn { font: 900 70px/1 var(--doto); white-space: pre; }
+.eq .term[data-t="0"] .tn { font-size: 62px; line-height: 70px; }
 .term.on { background: var(--ink); color: var(--paper); }
 .term.on .tl { color: var(--orange); }
 .op { font: 400 54px/1 var(--sg); padding-bottom: 10px; }
@@ -48,6 +50,7 @@
 .c-idx { left: 24px; top: 22px; font: 400 11px var(--mono); letter-spacing: .06em; color: var(--metal); }
 .c-type { right: 24px; top: 18px; padding: 4px 8px; border: 1px solid var(--orange); font: 500 10px var(--mono); letter-spacing: .06em; color: var(--orange); }
 .c-num { left: 20px; top: 50px; font: 900 96px/1 var(--doto); color: var(--paper); white-space: pre; }
+.card[data-i="0"] .c-num { font-size: 54px; line-height: 96px; }
 .c-unit { left: 26px; top: 152px; font: 500 14px var(--mono); letter-spacing: .08em; }
 .c-title { left: 24px; top: 180px; font: 700 32px/1.1 var(--sg); letter-spacing: -.02em; }
 .c-desc { left: 24px; top: 224px; width: 352px; font: 400 15px/1.45 var(--sg); color: var(--metal); }

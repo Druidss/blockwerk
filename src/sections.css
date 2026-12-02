@@ -37,6 +37,7 @@
 .s01 .stage { background: var(--ink); }
 .mq-hash { font: 900 132px/1 var(--doto); letter-spacing: -.02em; color: rgba(166,170,173,.07); }
 .h1 { font: 700 176px/.88 var(--sg); letter-spacing: -.04em; color: var(--paper); white-space: nowrap; }
+.h1-steht .ch:nth-child(2), .h1-steht .ch:nth-child(3) { margin-inline-start: .055em; }
 .h1-row { display: flex; align-items: center; }
 .h1-row > .h1 { position: relative; }
 .h1.big { font-size: 222px; line-height: .86; }
