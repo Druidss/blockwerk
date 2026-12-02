@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOCKWERK — Bitcoin-Atlas · Shot 01–03</title>
+<link rel="stylesheet" href="vendor/lenis/lenis.css">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/sections.css">
+<link rel="stylesheet" href="src/sections-b.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis/lenis.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+
+<div class="loader"><span>BLOCKWERK · SHA-256d · LADE GEOMETRIE</span><b class="ld-pct">000%</b></div>
+
+<header class="nav">
+  <div class="nav-bg"></div>
+  <div class="nav-art">
+    <a class="logo" href="#s01" data-goto="s01"><span class="mark">B/W</span><span class="brand">BLOCKWERK</span><span class="sub">BITCOIN-ATLAS</span></a>
+    <nav class="chain" aria-label="Kapitel">
+      <a class="blk active" href="#s01" data-goto="s01" data-cursor="01 · AUSGABE"><i></i><span>01</span></a><i class="lnk"></i>
+      <a class="blk" href="#s02" data-goto="s02" data-cursor="02 · WALLET"><i></i><span>02</span></a><i class="lnk"></i>
+      <a class="blk" href="#s03" data-goto="s03" data-cursor="03 · ZAHLUNG"><i></i><span>03</span></a><i class="lnk"></i>
+      <span class="blk soon" data-cursor="04 · BROADCAST · IN ARBEIT"><i></i><span>04</span></span><i class="lnk"></i>
+      <span class="blk soon" data-cursor="05 · MEMPOOL · IN ARBEIT"><i></i><span>05</span></span><i class="lnk"></i>
+      <span class="blk soon" data-cursor="06 · BLOCK · IN ARBEIT"><i></i><span>06</span></span><i class="lnk"></i>
+      <span class="blk soon" data-cursor="07 · KETTE · IN ARBEIT"><i></i><span>07</span></span>
+    </nav>
+    <div class="tracker"><i class="dot"></i><span class="tracker-text">TX ———— · existiert noch nicht</span></div>
+    <button class="menu-btn" type="button" data-cursor="KAPITEL">≡ MENÜ</button>
+  </div>
+</header>
+
+<div class="menu-panel" aria-hidden="true">
+  <div class="mp-head">KAPITEL // DER WEG EINER ZAHLUNG</div>
+  <a href="#s01" data-goto="s01"><b>01</b> Wie entsteht Bitcoin?</a>
+  <a href="#s012" data-goto="s012"><b>01.2</b> Mining ist Raten.</a>
+  <a href="#s02" data-goto="s02"><b>02</b> Was steckt im Wallet?</a>
+  <a href="#s03" data-goto="s03"><b>03</b> Eine Zahlung entsteht.</a>
+  <span><b>04</b> Von Knoten zu Knoten <em>in Arbeit</em></span>
+  <span><b>05</b> Noch nicht bestätigt <em>in Arbeit</em></span>
+  <span><b>06</b> Der erste Block <em>in Arbeit</em></span>
+  <span><b>07</b> Die Kette wächst <em>in Arbeit</em></span>
+</div>
+
+<div class="rail"><i class="rail-fill"></i><i class="rail-node"></i><span class="rail-label">01</span></div>
+<canvas id="gl-coin" class="gl-coin"></canvas>
+<div class="cursor"><i class="ch-h"></i><i class="ch-v"></i><span class="cur-xy">X 0000 · Y 00000</span><span class="cur-label"></span></div>
+
+<main id="main">
+<!-- ============ S01 · WIE ENTSTEHT BITCOIN? ============ -->
+<section class="sec s01" id="s01" data-theme="dark" data-shot="01" data-chapter="1">
+  <div class="stage">
+    <div class="art">
+      <div class="mq mq-hash" style="left:-30px;top:640px"><div class="mq-track"><span>0000000000000000000a8f39c10e7b2d409e1f&nbsp;</span><span>0000000000000000000a8f39c10e7b2d409e1f&nbsp;</span><span>0000000000000000000a8f39c10e7b2d409e1f&nbsp;</span></div></div>
+      <div class="hud" style="left:56px;top:96px"><span class="tag">[ 01 // AUSGABE ]</span><span class="meta">SHOT 01 / 07&nbsp;&nbsp; · &nbsp;&nbsp;BLOCK #840.000&nbsp;&nbsp; · &nbsp;&nbsp;20.04.2024&nbsp; 00:09 UTC</span></div>
+      <div class="h1 x-out flip" data-text="WIE ENT–" data-dot="4" data-or="4" style="left:50px;top:132px"></div>
+      <p class="code x-out" style="left:64px;top:330px">/* nicht gedruckt,
+   sondern errechnet */</p>
+      <div class="h1 x-out flip" data-text="STEHT" data-dot="2" style="left:540px;top:286px"></div>
+      <div class="h1-row x-out" style="left:44px;top:452px">
+        <span class="h1 big flip" data-text="BITC"></span>
+        <span class="coin-slot pe" id="coin-slot" data-cursor="↻ MÜNZRAND ANKLICKEN"></span>
+        <span class="h1 big flip" data-text="IN"></span>
+        <span class="h1 big q flip" data-text="?" data-dot="0" data-or="0"></span>
+      </div>
+      <div class="intro x-out" style="left:1068px;top:140px;width:316px">
+        <span class="kick">FRAGE 01</span>
+        <p class="mask"><span class="ln"><span class="ln-i">Neue Bitcoin entstehen nicht in</span></span><span class="ln"><span class="ln-i">einer Druckerei. Sie entstehen,</span></span><span class="ln"><span class="ln-i">wenn Rechner einen Zahlen-</span></span><span class="ln"><span class="ln-i">Treffer finden — durch Raten,</span></span><span class="ln"><span class="ln-i">Milliarden Mal pro Sekunde.</span></span></p>
+        <span class="hint">↻&nbsp; MÜNZRAND ANKLICKEN</span>
+      </div>
+      <div class="term x-out" style="left:1100px;top:430px">
+        <div class="t-head">● ● ●&nbsp;&nbsp;&nbsp; ~/blockwerk — sha256d</div>
+        <i class="t-div"></i>
+        <div class="t-cmd">$ mine --block 840000</div>
+        <div class="t-row rej"><span class="t-h">9c4e 71b08a3f2d19c04</span><span class="t-x">✕</span></div>
+        <div class="t-row rej"><span class="t-h">3f18 e05c94a217b6f31</span><span class="t-x">✕</span></div>
+        <div class="t-row rej"><span class="t-h">b820 4d91f63e08c47a2</span><span class="t-x">✕</span></div>
+        <div class="t-row hit"><span class="t-h">0000 a8f39c10e7b2d40</span><span class="t-x">✓</span></div>
+        <div class="t-cur">▌</div>
+      </div>
+      <i class="band" style="left:-400px;top:748px;width:2240px"></i>
+      <div class="lbl" style="left:56px;top:770px">NONCE · 32-BIT · SPLIT-FLAP</div>
+      <div class="flaps" id="nonce" style="left:56px;top:794px"></div>
+      <div class="tele" style="left:600px;top:790px"><span>VERSUCHE / S      1.200.000.000</span><span>ZIEL              ≤ 0000 0000 …</span><span class="or">SUBVENTION        3,125 BTC</span></div>
+      <div class="scroll-hint" style="left:1112px;top:800px"><span>SCROLL ZUM MINEN</span><i class="abox">↓</i><b class="pct">000%</b></div>
+    </div>
+  </div>
+</section>
+<!-- ============ S01.2 · PROOF-OF-WORK (komplex 3D) ============ -->
+<section class="sec s012" id="s012" data-theme="dark" data-shot="01.2" data-chapter="1">
+  <div class="stage" id="stage-gpu">
+    <div class="art layer-back">
+      <i class="glow-die" style="left:360px;top:-80px;width:1120px;height:1120px"></i>
+      <div class="raten" style="left:-24px;top:470px">RATEN.</div>
+    </div>
+    <canvas class="gl" id="gl-gpu"></canvas>
+    <div class="art layer-front">
+      <svg class="leaders" width="1440" height="900" viewBox="0 0 1440 900"></svg>
+      <div class="hashstream" style="left:0;top:0"></div>
+      <div class="hud" style="left:56px;top:96px"><span class="tag">[ 01.2 // PROOF-OF-WORK ]</span><span class="meta">SHOT 01 · TEIL 2</span></div>
+      <h2 class="h2 mask" style="left:52px;top:136px"><span class="ln"><span class="ln-i">Mining</span></span><span class="ln"><span class="ln-i">ist Raten.</span></span></h2>
+      <p class="sub mask" style="left:56px;top:322px"><span class="ln"><span class="ln-i">Sehr, sehr schnell.</span></span></p>
+      <p class="txt fade" style="left:56px;top:384px;width:360px">Eine Grafikkarte hasht den Blockkopf immer wieder — jedes Mal mit einer neuen Nonce. Erst wenn das Ergebnis mit genug Nullen beginnt, ist der Block gültig. Dann darf der Miner neue Bitcoin erzeugen: die Blocksubvention.</p>
+      <div class="stepper" style="left:56px;top:574px">
+        <i class="st-track"></i><i class="st-fill"></i>
+        <div class="st" style="top:0"><span class="st-k">TAKT 01</span><span class="st-v">DATEN + NONCE</span></div>
+        <div class="st" style="top:62px"><span class="st-k">TAKT 02</span><span class="st-v">SHA-256 × 2</span></div>
+        <div class="st" style="top:124px"><span class="st-k">TAKT 03</span><span class="st-v">ZIEL PRÜFEN&nbsp; ≤ 0000…</span></div>
+        <div class="st" style="top:186px"><span class="st-k">TAKT 04</span><span class="st-v">BLOCK PRÄGEN</span></div>
+      </div>
+      <div class="callout pe" data-part="fans" data-at="0.50" style="left:1180px;top:100px"><b>A // LÜFTER ×3</b><small>2.400 U/min · Kühlung</small></div>
+      <div class="callout pe" data-part="heat" data-at="0.55" style="left:1236px;top:372px"><b>B // KÜHLKÖRPER</b><small>46 Lamellen · 4 Heatpipes</small></div>
+      <div class="callout callout--or pe" data-part="die" data-at="0.86" style="left:452px;top:470px"><b>C // SHA-256-DIE</b><small>rechnet · TREFFER ✓</small></div>
+      <div class="callout pe" data-part="vrm" data-at="0.60" style="left:1236px;top:600px"><b>D // VRM</b><small>14 Phasen · Strom</small></div>
+      <div class="callout pe" data-part="pcie" data-at="0.65" style="left:650px;top:728px"><b>E // PCIe ×16</b><small>Daten rein, Hash raus</small></div>
+      <div class="callout pe" data-part="back" data-at="0.70" style="left:1236px;top:760px"><b>F // BACKPLATE</b><small>Stabilität</small></div>
+      <i class="hud-line" style="left:-400px;top:840px;width:2240px"></i>
+      <div class="hud-tele" style="left:56px;top:860px">HASHRATE 642 EH/s   ·   VERSUCH #<b class="tries">04.800.000</b>   ·   ZIEL ≤ 0000…   ·   SUBVENTION 3,125 BTC</div>
+      <div class="scrub" style="left:1144px;top:856px"><span>SCRUB</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="scrub-pct">000%</b></div>
+    </div>
+  </div>
+</section>
+<!-- ============ S02 · WAS STECKT IM WALLET? ============ -->
+<section class="sec s02" id="s02" data-theme="light" data-shot="02" data-chapter="2">
+  <div class="stage" id="stage-wallet">
+    <div class="art layer-back">
+      <div class="vmq" style="left:40px;top:880px"><div class="mq-track"><span>WALLET ≠ GELDBÖRSE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span>WALLET ≠ GELDBÖRSE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span>WALLET ≠ GELDBÖRSE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span>WALLET ≠ GELDBÖRSE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
+      <div class="schluessel flip" data-text="Schlüssel." data-dot="4" data-or="4" style="left:520px;top:338px"></div>
+    </div>
+    <canvas class="gl" id="gl-wallet"></canvas>
+    <div class="art layer-front">
+      <div class="hud" style="left:56px;top:96px"><span class="tag">[ 02 // WALLET ]</span><span class="meta">SHOT 02 / 07&nbsp;&nbsp; · &nbsp;&nbsp;SCHLÜSSEL ≠ MÜNZEN</span></div>
+      <h2 class="h2 h2-w mask" style="left:936px;top:110px"><span class="ln"><span class="ln-i">Was steckt</span></span><span class="ln"><span class="ln-i">im Wallet?</span></span></h2>
+      <div class="muenzen" style="left:932px;top:238px">Münzen.</div>
+      <svg class="scribble" style="left:924px;top:270px" width="360" height="70" viewBox="0 0 360 70"><path pathLength="1" d="M6 44 C 60 20, 120 52, 180 30 S 300 18, 352 36" stroke-width="7"/><path pathLength="1" d="M22 54 C 90 36, 170 58, 250 38 S 330 30, 346 46" stroke-width="4" opacity=".85"/></svg>
+      <div class="hand" style="left:700px;top:784px">kein Geld drin —<br>nur Schlüssel!</div>
+      <svg class="hand-arrow" style="left:640px;top:700px" width="120" height="80" viewBox="0 0 120 80"><path pathLength="1" d="M66 74 C 52 60, 40 40, 36 14"/><path pathLength="1" d="M24 26 L 36 10 L 50 24"/></svg>
+      <p class="txt txt-ink fade" style="left:992px;top:524px;width:392px">Eine Wallet verwaltet Schlüssel, keine Münzen. Sie erkennt ungenutzte Ausgänge (UTXOs), die man ausgeben kann. Mit dem privaten Schlüssel signiert sie eine Zahlung. Der Schlüssel bleibt geheim.</p>
+      <div class="insp pe" style="left:992px;top:676px;width:392px">
+        <div class="i-head"><span>KEY-INSPEKTOR</span><span class="or">[ ● VERBORGEN ]</span></div>
+        <i class="i-div"></i>
+        <div class="i-row"><span class="k">PRIVAT</span><span class="v" data-final="L4rK •••••••••••••••• Wq"></span></div>
+        <div class="i-row"><span class="k">PUBLIC</span><span class="v" data-final="02a1 7c3e … 9f3c"></span></div>
+        <div class="i-row"><span class="k">ADRESSE</span><span class="v" data-final="bc1q 8n4k … k2wz"></span></div>
+        <i class="i-div"></i>
+        <div class="i-row or"><span class="k">UTXO #1</span><span class="v" data-final="100.000 sat"></span><span class="tagx">← SPENDBAR</span></div>
+        <div class="i-row"><span class="k">UTXO #2</span><span class="v" data-final=" 21.000 sat"></span></div>
+        <div class="i-row"><span class="k">UTXO #3</span><span class="v" data-final="  4.200 sat"></span></div>
+      </div>
+      <i class="absorb"></i>
+    </div>
+    <i class="wipe"></i>
+  </div>
+</section>
+<!-- ============ S03 · EINE ZAHLUNG ENTSTEHT ============ -->
+<section class="sec s03" id="s03" data-theme="orange" data-shot="03" data-chapter="3">
+  <div class="stage" id="stage-pay">
+    <div class="after">
+      <div class="art">
+        <div class="hud" style="left:56px;top:96px"><span class="tag">[ 04 // BROADCAST ]</span><span class="meta">SHOT 04 / 07&nbsp;&nbsp; · &nbsp;&nbsp;IN ARBEIT</span></div>
+        <h2 class="h2 h2-big mask" style="left:50px;top:150px"><span class="ln"><span class="ln-i">Das Signal</span></span><span class="ln"><span class="ln-i">ist unterwegs.</span></span></h2>
+        <p class="txt fade" style="left:56px;top:470px;width:420px">Die signierte Transaktion ist jetzt nur noch ein Signal. In Shot 04 springt sie von Knoten zu Knoten, wartet im Mempool und landet in einem Block — Fortsetzung folgt.</p>
+        <button class="btn pe fade" data-goto="s01" style="left:56px;top:640px" data-cursor="↺ NEUSTART">↺&nbsp; ZURÜCK ZUM ANFANG</button>
+        <div class="sig" style="left:1180px;top:730px">
+          <svg width="220" height="220" viewBox="0 0 220 220"><circle class="r3" cx="110" cy="110" r="96"/><circle class="r2" cx="110" cy="110" r="64"/><circle class="r1" cx="110" cy="110" r="34"/><circle class="halo" cx="110" cy="110" r="26"/><circle class="core" cx="110" cy="110" r="9"/></svg>
+          <span>SIGNIERT → SIGNAL</span>
+        </div>
+      </div>
+    </div>
+    <div class="orange">
+      <div class="art">
+        <div class="hud" style="left:56px;top:92px"><span class="tag">[ 03 // ZAHLUNG ]</span><span class="meta">SHOT 03 / 07&nbsp;&nbsp; · &nbsp;&nbsp;AB HIER: EINE ZAHLUNG VERFOLGEN</span></div>
+        <div class="h2-pay flip" data-text="Eine Zahlung" data-dot="5" style="left:50px;top:122px"></div>
+        <div class="h2-pay flip" data-text="entsteht." style="left:600px;top:226px"></div>
+        <p class="code code-ink" style="left:60px;top:276px">/* 1 Eingang, 2 Ausgänge,
+   die Differenz ist die Gebühr */</p>
+        <div class="eq" style="left:56px;top:362px">
+          <div class="term" data-t="0"><span class="tl">EINGANG</span><span class="tn">100.000</span></div><span class="op">=</span>
+          <div class="term" data-t="1"><span class="tl">ZAHLUNG</span><span class="tn">60.000</span></div><span class="op">+</span>
+          <div class="term" data-t="2"><span class="tl">ZURÜCK</span><span class="tn">39.500</span></div><span class="op">+</span>
+          <div class="term" data-t="3"><span class="tl">GEBÜHR*</span><span class="tn">500</span></div>
+          <span class="eq-ok">✓</span>
+        </div>
+        <div class="raw" style="left:56px;top:474px"><b>RAW</b><span class="rb">02000000 0001 01</span><span class="rb" data-r="0">7f3a…c21e 00000000</span><span class="rb">00 fdffffff 02</span><span class="rb" data-r="1">60ea000000000000 16 0014…9x4m</span><span class="rb" data-r="2">9c9a000000000000 16 0014…k2wz</span><span class="rb" data-r="4">02 47 3044…01</span><span class="rb">00000000</span></div>
+        <div class="track pe" style="left:0;top:508px" data-cursor="← ZIEHEN →">
+          <article class="card" data-i="0"><span class="c-idx">01 / 05</span><span class="c-type">INPUT</span><span class="c-num">100.000</span><span class="c-unit">sat</span><span class="c-title">Eingang</span><span class="c-desc">UTXO #1 aus deiner Wallet — wird vollständig ausgegeben.</span><i class="c-div"></i><span class="c-foot">txid 7f3a…c21e : 0</span><img class="c-coin" src="img/coin.png" alt=""></article>
+          <article class="card" data-i="1"><span class="c-idx">02 / 05</span><span class="c-type">OUTPUT 0</span><span class="c-num">60.000</span><span class="c-unit">sat</span><span class="c-title">Zahlung</span><span class="c-desc">geht an den Empfänger. Nur sein Schlüssel kann sie später ausgeben.</span><i class="c-div"></i><span class="c-foot">→ bc1q 9x4m … 7h2p</span></article>
+          <article class="card" data-i="2"><span class="c-idx">03 / 05</span><span class="c-type">OUTPUT 1</span><span class="c-num">39.500</span><span class="c-unit">sat</span><span class="c-title">Wechselgeld</span><span class="c-desc">kommt als neuer Ausgang zu dir zurück.</span><i class="c-div"></i><span class="c-foot">↺ bc1q 8n4k … k2wz</span></article>
+          <article class="card" data-i="3"><span class="c-idx">04 / 05</span><span class="c-type">FEE</span><span class="c-num">500</span><span class="c-unit">sat</span><span class="c-title">Gebühr</span><span class="c-desc">ist kein dritter Ausgang — nur die Differenz. Sie geht an den Miner.</span><i class="c-div"></i><span class="c-foot">100.000 − 60.000 − 39.500</span></article>
+          <article class="card" data-i="4"><span class="c-idx">05 / 05</span><span class="c-type">WITNESS</span><span class="c-num">✓</span><span class="c-unit">AUTORISIERT</span><span class="c-title">Signatur</span><span class="c-desc">Der private Schlüssel unterschreibt. Danach schrumpft die Zahlung zu einem Signal.</span><i class="c-div"></i><span class="c-foot">SIGHASH_ALL · 72 Byte</span><svg class="c-sig" width="200" height="90" viewBox="0 0 200 90"><path pathLength="1" d="M6 62 C 20 20, 34 18, 40 50 S 58 84, 70 40 S 96 6, 104 48 S 126 80, 140 36 C 150 14, 168 22, 192 30"/></svg></article>
+        </div>
+        <div class="pager" style="left:56px;top:858px"><span class="pg-a">←</span><b class="pg-n">01 / 05</b><span class="pg-a">→</span><i class="pg-seg"></i><i class="pg-seg"></i><i class="pg-seg"></i><i class="pg-seg"></i><i class="pg-seg"></i><span class="pg-h">HORIZONTAL SCROLLEN — DIE TRANSAKTION ZERLEGT SICH</span></div>
+        <div class="foot-note" style="left:1124px;top:861px">* Differenz, kein dritter Ausgang.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="sec foot" id="foot" data-theme="dark" data-shot="—" data-chapter="4">
+  <div class="stage">
+    <div class="art">
+      <div class="lbl" style="left:56px;top:150px">KAPITEL // DER WEG EINER ZAHLUNG</div>
+      <div class="f-chain" style="left:56px;top:182px"><span class="on"><i></i>01 AUSGABE</span><span class="on"><i></i>02 WALLET</span><span class="on"><i></i>03 ZAHLUNG</span><span><i></i>04 BROADCAST</span><span><i></i>05 MEMPOOL</span><span><i></i>06 BLOCK</span><span><i></i>07 KETTE</span></div>
+      <div class="wordmark" style="left:36px;top:330px">BLOCKWERK</div>
+      <i class="band" style="left:-400px;top:780px;width:2240px"></i>
+      <div class="credits" style="left:56px;top:808px">B / W&nbsp;&nbsp; BLOCKWERK — BITCOIN-ATLAS&nbsp;&nbsp; · &nbsp;&nbsp;PROJEKT 01&nbsp;&nbsp; · &nbsp;&nbsp;WS 2026/27&nbsp;&nbsp; · &nbsp;&nbsp;PROTOTYP SHOT 01–03</div>
+      <div class="credits" style="left:840px;top:808px">SPACE GROTESK · IBM PLEX MONO · DOTO&nbsp;&nbsp; // &nbsp;&nbsp;THREE.JS · GSAP · LENIS</div>
+    </div>
+  </div>
+</footer>
+</main>
+
+</body>
+</html>
