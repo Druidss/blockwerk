@@ -8,8 +8,11 @@ Die Seite nutzt ES-Module und muss über einen lokalen Server laufen (nicht per 
 
 ```
 start.bat               # Windows: startet den Server und öffnet den Browser
-python serve.py 5180    # oder manuell → http://localhost:5180
+start.command           # macOS: im Finder doppelklicken (oder ./start.command im Terminal)
+python3 serve.py 5180   # oder manuell → http://localhost:5180
 ```
+
+macOS benötigt Python 3 (`python3 --version`; falls nicht vorhanden: `xcode-select --install`). Wenn Gatekeeper das Öffnen blockiert: Rechtsklick → „Öffnen“. Bei einem Download als ZIP muss das Skript eventuell erst mit `chmod +x start.command start-demo.command` ausführbar gemacht werden.
 
 Alle Bibliotheken und Schriften liegen in `vendor/` und `fonts/`. Es wird kein npm und keine Internetverbindung benötigt.
 
@@ -18,7 +21,8 @@ Mit `?at=<abschnitt>:<0–1>` springt die Seite direkt an eine Scroll-Position, 
 ### Demo (nur Shot 01–02)
 
 ```
-start-demo.bat          # Server auf Port 5182, öffnet http://localhost:5182/?demo
+start-demo.bat          # Windows: Server auf Port 5182, öffnet http://localhost:5182/?demo
+start-demo.command      # macOS: dasselbe per Doppelklick
 ```
 
 `?demo` zeigt nur Hero, Proof-of-Work und Wallet; Navigation, Menü und Footer werden automatisch auf diese Kapitel gekürzt. Der Parameter funktioniert mit jedem Server, z. B. `http://localhost:5180/?demo`.
