@@ -6,7 +6,7 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export { THREE, Line2, LineGeometry };
+export { THREE, Line2, LineGeometry, LineSegments2, LineSegmentsGeometry };
 
 // Same palette + shading ramps as the Python hidden-line renderer (3d/render3d.py)
 export const ST = {
@@ -47,6 +47,14 @@ const HULL_V = /* glsl */ `uniform float uW; void main() { gl_Position = project
 const HULL_F = /* glsl */ `uniform vec3 uC; void main() { gl_FragColor = vec4(uC, 1.0); }`;
 
 const c3 = (a) => new THREE.Vector3(a[0] / 255, a[1] / 255, a[2] / 255);
+
+// palette helpers: blend a flat material between two styles (e.g. dormant node → lit node)
+export const pal = (st) => [c3(st.lo), c3(st.hi)];
+export function tint(mat, A, B, t) {
+  mat.uniforms.uLo.value.lerpVectors(A[0], B[0], t);
+  mat.uniforms.uHi.value.lerpVectors(A[1], B[1], t);
+}
+export const rgb = (hex) => new THREE.Color(hex);
 
 export class Kit {
   constructor({ ortho = false, dash = [0.22, 0.16], width = 1.35 } = {}) {
@@ -116,6 +124,30 @@ export class Kit {
 
   updateLight(camera) {
     this.uLight.value.copy(this.Lw).transformDirection(camera.matrixWorldInverse);
+  }
+
+  // fixed-capacity fat line segments whose endpoints are rewritten every frame (no reallocation)
+  dynSegs(max, color, opts = {}) {
+    const geo = new LineSegmentsGeometry();
+    geo.setPositions(new Float32Array(max * 6));
+    const line = new LineSegments2(geo, this.line(color, opts));
+    line.frustumCulled = false;
+    line.renderOrder = opts.order ?? 6;
+    const data = geo.attributes.instanceStart.data;
+    let n = 0;
+    return {
+      line,
+      begin() { n = 0; },
+      push(a, b) {
+        if (n >= max) return;
+        data.array.set([a.x, a.y, a.z, b.x, b.y, b.z], n * 6);
+        n++;
+      },
+      end() {
+        geo.instanceCount = n;
+        data.needsUpdate = true;
+      },
+    };
   }
 }
 
@@ -221,8 +253,10 @@ export function drawBtc(g, S, col, ring) {
   }
   g.restore();
 }
+let _glow;
 export function glowTex() {
-  return tex(256, 256, (g) => {
+  if (_glow) return _glow;
+  _glow = tex(256, 256, (g) => {
     const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     r.addColorStop(0, 'rgba(255,170,110,1)');
     r.addColorStop(0.25, 'rgba(230,110,45,0.55)');
@@ -230,5 +264,24 @@ export function glowTex() {
     r.addColorStop(1, 'rgba(214,90,31,0)');
     g.fillStyle = r;
     g.fillRect(0, 0, 256, 256);
+  });
+  return _glow;
+}
+export function glowSprite(scale = 4) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  s.scale.set(scale, scale, 1);
+  s.renderOrder = 10;
+  return s;
+}
+// mono label texture on a transparent canvas: lines = [[text, size, rgba, weight], …]
+export function monoTex(w, h, lines, x = 60, y0 = 60) {
+  return tex(w, h, (g) => {
+    let y = y0;
+    for (const [t, size, col, wt = 500, gap = 1.45] of lines) {
+      g.fillStyle = col;
+      g.font = `${wt} ${size}px "IBM Plex Mono"`;
+      g.fillText(t, x, y);
+      y += size * gap;
+    }
   });
 }

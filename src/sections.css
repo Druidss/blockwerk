@@ -49,8 +49,8 @@
 .intro p { margin: 0; font: 400 19px/1.4 var(--sg); color: var(--paper); }
 .intro p .ln { padding: 0; margin: 0; }
 .hint { font: 400 11px var(--mono); letter-spacing: .06em; color: var(--metal); }
-.term { width: 284px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; background: #111; border: 1px solid rgba(166,170,173,.3); }
-.term > * { position: relative; }
+.terminal { width: 284px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; background: #111; border: 1px solid rgba(166,170,173,.3); }
+.terminal > * { position: relative; }
 .t-head { font: 400 10px var(--mono); color: rgba(166,170,173,.8); white-space: pre; }
 .t-div { display: block; height: 1px; background: rgba(166,170,173,.2); }
 .t-cmd { font: 400 12px var(--mono); color: var(--paper); }

@@ -28,7 +28,6 @@
 .eq { display: flex; align-items: flex-end; gap: 6px; }
 .eq > * { position: relative; }
 .term { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 6px; transition: background-color .25s, color .25s; }
-.eq .term { width: auto; background: transparent; border-color: transparent; }
 .tl { font: 500 11px var(--mono); letter-spacing: .08em; transition: color .25s; }
 .tn { font: 900 70px/1 var(--doto); white-space: pre; }
 .eq .term[data-t="0"] .tn { font-size: 62px; line-height: 70px; }
@@ -87,9 +86,9 @@
 /* ============ footer ============ */
 .foot .stage { background: var(--ink); }
 .f-chain { display: flex; gap: 18px; }
-.f-chain span { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(166,170,173,.35); font: 500 11px var(--mono); letter-spacing: .06em; color: rgba(240,237,230,.45); }
-.f-chain span i { width: 10px; height: 10px; border: 1px solid var(--metal); }
-.f-chain span.on { color: var(--paper); }
-.f-chain span.on i { background: var(--orange); border-color: var(--orange); }
+.f-chain span, .f-chain a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(166,170,173,.35); font: 500 11px var(--mono); letter-spacing: .06em; color: rgba(240,237,230,.45); }
+.f-chain span i, .f-chain a i { width: 10px; height: 10px; border: 1px solid var(--metal); }
+.f-chain .on { color: var(--paper); }
+.f-chain .on i { background: var(--orange); border-color: var(--orange); }
 .wordmark { font: 700 262px/.86 var(--sg); letter-spacing: -.05em; color: var(--paper); white-space: nowrap; }
 .credits { font: 400 11px var(--mono); letter-spacing: .06em; color: var(--metal); white-space: pre; }

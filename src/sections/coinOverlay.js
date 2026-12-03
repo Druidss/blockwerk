@@ -69,7 +69,8 @@ export class CoinOverlay {
   tick(t, dt) {
     const app = this.app, a = this.a, y = app.scroll;
     const s12 = app.s012.st, s2 = app.s02.st;
-    this.spin += dt * ((Math.PI * 2) / 8) * (app.reduced ? 0.25 : 1);
+    // the hero coin sways around its face instead of spinning edge-on, so it always reads as the "O"
+    this.spin = app.reduced ? 0 : Math.sin(t * 0.9) * 0.55;
     let show = false, x = 0, yy = 0, size = 0, extra = 0, tumble = 0;
 
     if (y < s12.start) {

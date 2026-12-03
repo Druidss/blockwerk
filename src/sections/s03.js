@@ -1,5 +1,5 @@
 import { seg, E, lerp, clamp, inView } from '../lib/util.js';
-import { buildFlip, lockWidths, hideChars, glyphFlip, scramble, maskSet, maskIn, maskOut } from '../lib/text.js';
+import { buildFlip, lockWidths, hideChars, glyphFlip, scramble } from '../lib/text.js';
 import { art, fromArt } from '../lib/artboard.js';
 
 const { gsap, ScrollTrigger } = window;
@@ -27,7 +27,7 @@ export class S03 {
     this.flips = qa('.orange .flip').map(buildFlip);
     this.flips.forEach(lockWidths);
     this.fades = qa('.orange .hud, .orange .code, .orange .raw, .orange .pager, .orange .foot-note');
-    this.after = { h2: q('.after .h2'), fades: qa('.after .fade'), sig: q('.sig'), shown: false };
+    this.after = { sig: q('.sig') };
     this.revealed = false;
     this.ai = -1;
     this.numK = 1;
@@ -35,8 +35,6 @@ export class S03 {
       this.flips.forEach(hideChars);
       gsap.set(this.fades, { autoAlpha: 0 });
       this.numK = 0;
-      maskSet(this.after.h2);
-      gsap.set(this.after.fades, { autoAlpha: 0, y: 20 });
     }
 
     this.st = ScrollTrigger.create({ trigger: this.el, start: 'top top', end: '+=320%', pin: true, anticipatePin: 1 });
@@ -117,21 +115,7 @@ export class S03 {
     this.el.dataset.theme = dark ? 'dark' : 'orange';
     this.el.dataset.shot = dark ? '04' : '03';
     this.el.dataset.chapter = dark ? '4' : '3';
-    const ak = seg(p, 0.92, 1);
     this.after.sig.style.opacity = seg(p, 0.9, 0.95).toFixed(3);
-    if (ak > 0.05 && !this.after.shown) {
-      this.after.shown = true;
-      if (!app.reduced) {
-        maskIn(this.after.h2);
-        gsap.to(this.after.fades, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, delay: 0.2, ease: 'expo.out' });
-      }
-    } else if (ak <= 0 && this.after.shown) {
-      this.after.shown = false;
-      if (!app.reduced) {
-        maskOut(this.after.h2);
-        gsap.to(this.after.fades, { autoAlpha: 0, y: 20, duration: 0.3 });
-      }
-    }
     if (app.current === 's03') {
       app.chrome.setTracker(p < 0.82 ? 'TX 7f3a…c21e · wird signiert' : p < 0.92 ? 'TX 7f3a…c21e · signiert ✓' : 'SIGNAL ▸ bereit für Broadcast');
     }

@@ -5,6 +5,10 @@ import { S01 } from './sections/s01.js';
 import { S012 } from './sections/s012.js';
 import { S02 } from './sections/s02.js';
 import { S03 } from './sections/s03.js';
+import { S04 } from './sections/s04.js';
+import { S05 } from './sections/s05.js';
+import { S06 } from './sections/s06.js';
+import { S07 } from './sections/s07.js';
 import { CoinOverlay } from './sections/coinOverlay.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -44,9 +48,17 @@ async function boot() {
   app.s02 = new S02(app);
   step(85);
   app.s03 = new S03(app);
+  step(90);
+  app.s04 = new S04(app);
+  app.s05 = new S05(app);
+  app.s06 = new S06(app);
+  app.s07 = new S07(app);
   app.coin = new CoinOverlay(app);
   step(100);
-  const sections = [app.s01, app.s012, app.s02, app.s03];
+  const sections = [app.s01, app.s012, app.s02, app.s03, app.s04, app.s05, app.s06, app.s07];
+
+  // footer: T7 kerning-squeeze — the wordmark compresses into a block as it scrolls in
+  gsap.fromTo('.wordmark', { letterSpacing: '0.22em' }, { letterSpacing: '-0.05em', ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'top 15%', scrub: true } });
 
   let lastY = 0;
   gsap.ticker.add((time, dtMs) => {
@@ -57,6 +69,7 @@ async function boot() {
     app.vel += (v - app.vel) * 0.2;
     app.scroll = y;
     for (const s of sections) s.tick(time, dt);
+    if (app.current === 'foot') app.chrome.setTracker('TX 7f3a…c21e · 3 Bestätigungen ✓');
     app.coin.tick(time, dt);
     app.chrome.tick();
   });
@@ -76,7 +89,7 @@ async function boot() {
   const at = new URLSearchParams(location.search).get('at');
   if (at) {
     const [id, pp] = at.split(':');
-    const sec = { s01: app.s01, s012: app.s012, s02: app.s02, s03: app.s03 }[id];
+    const sec = { s01: app.s01, s012: app.s012, s02: app.s02, s03: app.s03, s04: app.s04, s05: app.s05, s06: app.s06, s07: app.s07 }[id];
     if (sec) {
       const y = sec.st.start + (+pp || 0) * (sec.st.end - sec.st.start);
       if (app.lenis) app.lenis.scrollTo(y, { immediate: true, force: true });
