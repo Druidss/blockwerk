@@ -19,7 +19,19 @@ const app = (window.__app = {
   scroll: 0,
   current: 's01',
   reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  demo: new URLSearchParams(location.search).has('demo'),
 });
+
+// ?demo → only Shot 01 (hero + proof-of-work) and Shot 02 (wallet), then straight to the footer
+const DEMO_KEEP = ['s01', 's012', 's02', 'foot'];
+function applyDemo() {
+  document.documentElement.classList.add('is-demo');
+  document.title = 'BLOCKWERK — Bitcoin-Atlas · Demo Shot 01–02';
+  document.querySelectorAll('main > .sec').forEach((s) => DEMO_KEEP.includes(s.id) || s.remove());
+  document.querySelectorAll('[data-goto]').forEach((a) => document.getElementById(a.dataset.goto) || a.remove());
+  document.querySelectorAll('.chain .lnk').forEach((l) => (l.nextElementSibling && l.nextElementSibling.classList.contains('blk')) || l.remove());
+  document.querySelectorAll('.foot .credits').forEach((c) => (c.innerHTML = c.innerHTML.replace('SHOT 01–07', 'DEMO · SHOT 01–02')));
+}
 
 const FONTS = ["700 100px 'Space Grotesk'", "400 100px 'Space Grotesk'", "400 20px 'IBM Plex Mono'", "500 20px 'IBM Plex Mono'", "900 100px 'Doto'", "400 40px 'Reenie Beanie'"];
 
@@ -40,6 +52,7 @@ async function boot() {
     gsap.ticker.lagSmoothing(0);
   }
 
+  if (app.demo) applyDemo();
   app.chrome = initChrome(app);
   app.s01 = new S01(app);
   step(45);
@@ -47,15 +60,17 @@ async function boot() {
   step(70);
   app.s02 = new S02(app);
   step(85);
-  app.s03 = new S03(app);
-  step(90);
-  app.s04 = new S04(app);
-  app.s05 = new S05(app);
-  app.s06 = new S06(app);
-  app.s07 = new S07(app);
+  if (!app.demo) {
+    app.s03 = new S03(app);
+    step(90);
+    app.s04 = new S04(app);
+    app.s05 = new S05(app);
+    app.s06 = new S06(app);
+    app.s07 = new S07(app);
+  }
   app.coin = new CoinOverlay(app);
   step(100);
-  const sections = [app.s01, app.s012, app.s02, app.s03, app.s04, app.s05, app.s06, app.s07];
+  const sections = [app.s01, app.s012, app.s02, app.s03, app.s04, app.s05, app.s06, app.s07].filter(Boolean);
 
   // footer: T7 kerning-squeeze — the wordmark compresses into a block as it scrolls in
   gsap.fromTo('.wordmark', { letterSpacing: '0.22em' }, { letterSpacing: '-0.05em', ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'top 15%', scrub: true } });
@@ -69,7 +84,7 @@ async function boot() {
     app.vel += (v - app.vel) * 0.2;
     app.scroll = y;
     for (const s of sections) s.tick(time, dt);
-    if (app.current === 'foot') app.chrome.setTracker('TX 7f3a…c21e · 3 Bestätigungen ✓');
+    if (app.current === 'foot') app.chrome.setTracker(app.demo ? 'DEMO ▸ Fortsetzung: Shot 03–07' : 'TX 7f3a…c21e · 3 Bestätigungen ✓', !app.demo);
     app.coin.tick(time, dt);
     app.chrome.tick();
   });

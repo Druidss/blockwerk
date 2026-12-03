@@ -119,7 +119,7 @@ export class S02 {
     this.absorb.style.opacity = (Math.sin(ab * Math.PI) * 0.9).toFixed(3);
     this.absorb.style.transform = `translate3d(${ps.ax.toFixed(1)}px,${ps.ay.toFixed(1)}px,0) scale(${(0.3 + ab * 1.4).toFixed(3)})`;
     // orange wipe from UTXO #1 → S03
-    const wk = E.inOutCubic(seg(p, 0.9, 1));
+    const wk = this.app.demo ? 0 : E.inOutCubic(seg(p, 0.9, 1)); // no orange wipe when S03 is not part of the page
     if (wk <= 0) this.wipe.style.visibility = 'hidden';
     else {
       const r = this.stage.rect;

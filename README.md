@@ -15,6 +15,14 @@ Alle Bibliotheken und Schriften liegen in `vendor/` und `fonts/`. Es wird kein n
 
 Mit `?at=<abschnitt>:<0–1>` springt die Seite direkt an eine Scroll-Position, z. B. `http://localhost:5180/?at=s04:0.5`.
 
+### Demo (nur Shot 01–02)
+
+```
+start-demo.bat          # Server auf Port 5182, öffnet http://localhost:5182/?demo
+```
+
+`?demo` zeigt nur Hero, Proof-of-Work und Wallet; Navigation, Menü und Footer werden automatisch auf diese Kapitel gekürzt. Der Parameter funktioniert mit jedem Server, z. B. `http://localhost:5180/?demo`.
+
 ## Abschnitte
 
 | ID | Inhalt | Typ | Scroll |
